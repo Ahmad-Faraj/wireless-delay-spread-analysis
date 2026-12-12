@@ -197,11 +197,13 @@ def footer(c, d):
     c.drawRightString(A4[0] - 1.8 * cm, 0.8 * cm, str(d.page))
 
 
-MEMBERS = ["Ahmed ElSayed", "Ahmed Abdallah", "Ahmed Essam", "Bassem Essam",
-           "Khaled Mohamed", "Omar Ali", "Mohamed Adel", "Mostafa Mohamed"]
+MEMBERS = ["Ahmed Faraj", "Ahmed Abdallah", "Ahmed Mansour", "Bassem Azzoum",
+           "Khaled Ghoneim", "Omar Gadallah", "Mohamed Haggag", "Mostafa Mohamed"]
 shape = lambda s: get_display(arabic_reshaper.reshape(s))
-PARTS = ["1.1–1.2  Fading", "1.3–1.4  Multipath &amp; delay terms", "2  Theory (formulas)", "3  Application discussion",
-         "4  Case study", "5  The program + live demo", "6.1–6.3  Results", "6.4 + 7  All cases &amp; conclusion"]
+PARTS = ["1.1–1.2  Fading and its types", "1.3–1.4  Multipath and the delay terms", "2  Theory: the formulas",
+         "3  Q1–Q2: ISI and coherence bandwidth", "3–4  Q3 (flat vs. selective) and the case study",
+         "5  The program and live demo", "6.1–6.2  Check vs. lecture and the channel results",
+         "6.3–7  Verdict per signal, all cases, conclusion"]
 members = Table([[P(MEMBERS[i], cell), P(f"<font color='#6b7280'>{PARTS[i]}</font>", cell)] for i in range(8)],
                 colWidths=[4 * cm, 10.2 * cm])
 members.setStyle(TableStyle([("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
@@ -291,7 +293,10 @@ S += [section("3", "Application Discussion", who=3, first=
                              "a <b>15 kHz subcarrier</b> sees an approximately <b>flat</b> channel.",
                              "Lecture 6 4G example: τ<sub>RMS</sub> = 2.5 µs → B<sub>c</sub> = 80 kHz / 8 kHz → signals wider "
                              "than 8 kHz will likely be frequency-selective."])]),
-      KeepTogether([P("<font color='#2563eb'>Q3</font>  When is the channel flat vs. frequency-selective?", qst),
+      KeepTogether([Table([[P("<font color='#2563eb'>Q3</font>  When is the channel flat vs. frequency-selective?", qst),
+                            who_tag(4)]], colWidths=[W - 5 * cm, 5 * cm],
+                          style=[("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                                 ("VALIGN", (0, 0), (-1, -1), "BOTTOM")]),
                     clean_table([["Condition", "Channel", "What happens"],
                                  ["B<sub>s</sub> &lt; B<sub>c</sub>   (T<sub>s</sub> ≫ 10 σ<sub>τ</sub>)", "<b>FLAT</b>",
                                   "all frequencies fade the same · no ISI"],
@@ -305,10 +310,10 @@ S += [section("3", "Application Discussion", who=3, first=
 
 # ================= 4. Case study =================
 S += [section("4", "Case Study: Urban Street Canyon", who=4, first=
-              in_short("a pedestrian's phone in a city street receives 6 copies of the base-station signal, "
-                       "bounced off the surrounding buildings.")),
-      fig("output/diagram_street.png", "Figure 4: Rooftop base station (Tx), phone at street level (Rx). "
-          "Each extra 1 µs of delay = 300 m of extra path.", width=15.5 * cm),
+              KeepTogether([in_short("a pedestrian's phone in a city street receives 6 copies of the base-station signal, "
+                                     "bounced off the surrounding buildings."),
+                            fig("output/diagram_street.png", "Figure 4: Rooftop base station (Tx), phone at street level (Rx). "
+                                "Each extra 1 µs of delay = 300 m of extra path.", width=15.5 * cm)])),
       bullets(["<b>6 paths</b>: each bounce = <b>longer</b> path (later) and <b>weaker</b> power.",
                "<b>Our own illustrative values</b>, typical of an urban macro-cell (µs-level spread, like the lecture's urban examples).",
                "<b>Two test signals</b>: a <b>200 kHz</b> single carrier (T<sub>s</sub> ≈ 5 µs) and a <b>15 kHz</b> "
@@ -358,7 +363,7 @@ S += [section("6", "Results and Interpretation", who=6, first=
           "Signal above B<sub>c</sub> → selective; below → flat.", width=13 * cm),
       sub_("6.3  Case study: what happens to each signal",
            fig("output/urban_dispersion.png", "Figure 9: One symbol and its 6 echoes. Blue = inside the symbol, "
-               "red = spill into the next symbol (ISI).")),
+               "red = spill into the next symbol (ISI)."), who=7),
       clean_table([["", "200 kHz single carrier", "15 kHz OFDM subcarrier"],
                    ["B<sub>s</sub> vs. B<sub>c</sub>", "200 kHz &gt; both B<sub>c</sub>  →  <b>frequency-selective</b>",
                     "15 kHz &lt; both B<sub>c</sub>  →  <b>flat</b>"],
@@ -391,7 +396,7 @@ for key, label in [("lecture1", "Lecture App. 1"), ("lecture2", "Lecture App. 2"
         if j == 0:
             styles += [("SPAN", (0, i), (0, i + 1)), ("SPAN", (1, i), (1, i + 1)), ("SPAN", (2, i), (2, i + 1))]
 S += [sub_("6.4  All cases at a glance  (python delay_spread.py --all)",
-           clean_table(rows, [2.7 * cm, 1.8 * cm, 3.5 * cm, 1.9 * cm, 2.1 * cm, 2.2 * cm, 3.2 * cm], styles, center=True), who=7),
+           clean_table(rows, [2.7 * cm, 1.8 * cm, 3.5 * cm, 1.9 * cm, 2.1 * cm, 2.2 * cm, 3.2 * cm], styles, center=True)),
       P(f"<b>Indoor vs. urban</b>: indoor paths differ by metres, so σ<sub>τ</sub> is about <b>{u['rms'] / ind['rms']:.0f}× smaller</b> "
         f"and B<sub>c</sub> about <b>{u['rms'] / ind['rms']:.0f}× wider</b>: the lecture's trade-off, measured.", body)]
 
