@@ -1,0 +1,28 @@
+==============================================================================
+  Case study - Indoor hallway (5 paths)
+==============================================================================
+  Path | tau_i (ns) |  P_i (mW) |   P_i(tau_i - tau_bar)^2
+  -----+------------+-----------+-------------------------
+     1 |      0.000 |     1.000 |            204.9112 ns^2
+     2 |     15.000 |     0.500 |              0.2348 ns^2
+     3 |     32.000 |     0.300 |             93.8307 ns^2
+     4 |     55.000 |     0.120 |            198.6350 ns^2
+     5 |     90.000 |     0.050 |            286.4131 ns^2
+   Sum |            |     1.970 |            784.0249 ns^2
+
+  Excess delay      tau_latest - tau_earliest     = 90.00 ns
+  Mean excess delay tau_bar = sum(P tau)/sum(P)    = 14.31 ns
+  Second moment     mean(tau^2)                   = 602.8934 ns^2
+  RMS delay spread  sqrt(mean(tau^2) - tau_bar^2) = 19.95 ns   (lecture form: 19.95 ns)
+  Coherence BW      Bc ~ 1/(5 sigma)  approximate  = 10.025 MHz
+                    Bc ~ 1/(50 sigma) conservative = 1.003 MHz
+
+  Signal: Wi-Fi channel, Bs = 20 MHz  ->  Ts ~ 1/Bs = 50.00 ns  (Ts / tau_rms = 2.5)
+    Fading : FREQUENCY-SELECTIVE fading (Bs > Bc for both estimates)
+    ISI    : MODERATE ISI (tau_rms is a sizeable fraction of Ts)
+    Guard  : Tg >= 90.00 ns  (overhead 64.3 % of each symbol)
+
+  Signal: OFDM subcarrier, Bs = 312.5 kHz  ->  Ts ~ 1/Bs = 3.200 us  (Ts / tau_rms = 160.4)
+    Fading : FLAT fading (Bs < Bc for both estimates)
+    ISI    : NO significant ISI (tau_rms << Ts)
+    Guard  : Tg >= 90.00 ns  (overhead 2.7 % of each symbol)

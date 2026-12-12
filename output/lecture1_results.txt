@@ -1,0 +1,26 @@
+==============================================================================
+  Lecture 6 - Application 1: Urban multipath (3 paths)
+==============================================================================
+  Path | tau_i (us) |  P_i (mW) |   P_i(tau_i - tau_bar)^2
+  -----+------------+-----------+-------------------------
+     1 |      0.500 |     4.000 |              4.5156 us^2
+     2 |      2.000 |     3.000 |              0.5742 us^2
+     3 |      4.500 |     1.000 |              8.6289 us^2
+   Sum |            |     8.000 |             13.7188 us^2
+
+  Excess delay      tau_latest - tau_earliest     = 4.000 us
+  Mean excess delay tau_bar = sum(P tau)/sum(P)    = 1.562 us
+  Second moment     mean(tau^2)                   = 4.1562 us^2
+  RMS delay spread  sqrt(mean(tau^2) - tau_bar^2) = 1.310 us   (lecture form: 1.310 us)
+  Coherence BW      Bc ~ 1/(5 sigma)  approximate  = 152.73 kHz
+                    Bc ~ 1/(50 sigma) conservative = 15.27 kHz
+
+  Signal: Narrowband carrier, Bs = 200 kHz  ->  Ts ~ 1/Bs = 5.000 us  (Ts / tau_rms = 3.8)
+    Fading : FREQUENCY-SELECTIVE fading (Bs > Bc for both estimates)
+    ISI    : MODERATE ISI (tau_rms is a sizeable fraction of Ts)
+    Guard  : Tg >= 4.000 us  (overhead 44.4 % of each symbol)
+
+  Signal: OFDM subcarrier, Bs = 15 kHz  ->  Ts ~ 1/Bs = 66.667 us  (Ts / tau_rms = 50.9)
+    Fading : FLAT fading (Bs < Bc for both estimates)
+    ISI    : NO significant ISI (tau_rms << Ts)
+    Guard  : Tg >= 4.000 us  (overhead 5.7 % of each symbol)

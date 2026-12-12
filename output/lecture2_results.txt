@@ -1,0 +1,26 @@
+==============================================================================
+  Lecture 6 - Application 2: 5G dense-urban (3 paths)
+==============================================================================
+  Path | tau_i (us) |  P_i (mW) |   P_i(tau_i - tau_bar)^2
+  -----+------------+-----------+-------------------------
+     1 |      0.400 |     5.000 |              3.9605 us^2
+     2 |      1.500 |     3.000 |              0.1323 us^2
+     3 |      3.200 |     2.000 |              7.2962 us^2
+   Sum |            |    10.000 |             11.3890 us^2
+
+  Excess delay      tau_latest - tau_earliest     = 2.800 us
+  Mean excess delay tau_bar = sum(P tau)/sum(P)    = 1.290 us
+  Second moment     mean(tau^2)                   = 2.8030 us^2
+  RMS delay spread  sqrt(mean(tau^2) - tau_bar^2) = 1.067 us   (lecture form: 1.067 us)
+  Coherence BW      Bc ~ 1/(5 sigma)  approximate  = 187.41 kHz
+                    Bc ~ 1/(50 sigma) conservative = 18.74 kHz
+
+  Signal: Narrowband carrier, Bs = 200 kHz  ->  Ts ~ 1/Bs = 5.000 us  (Ts / tau_rms = 4.7)
+    Fading : FREQUENCY-SELECTIVE fading (Bs > Bc for both estimates)
+    ISI    : MODERATE ISI (tau_rms is a sizeable fraction of Ts)
+    Guard  : Tg >= 2.800 us  (overhead 35.9 % of each symbol)
+
+  Signal: OFDM subcarrier, Bs = 15 kHz  ->  Ts ~ 1/Bs = 66.667 us  (Ts / tau_rms = 62.5)
+    Fading : FLAT fading (Bs < Bc for both estimates)
+    ISI    : NO significant ISI (tau_rms << Ts)
+    Guard  : Tg >= 2.800 us  (overhead 4.0 % of each symbol)

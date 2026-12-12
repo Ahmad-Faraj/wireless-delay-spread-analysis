@@ -1,0 +1,29 @@
+==============================================================================
+  Case study - Urban street canyon (6 paths)
+==============================================================================
+  Path | tau_i (us) |  P_i (mW) |   P_i(tau_i - tau_bar)^2
+  -----+------------+-----------+-------------------------
+     1 |      0.000 |     1.000 |              0.6196 us^2
+     2 |      0.600 |     0.600 |              0.0210 us^2
+     3 |      1.400 |     0.350 |              0.1314 us^2
+     4 |      2.300 |     0.200 |              0.4577 us^2
+     5 |      3.800 |     0.080 |              0.7262 us^2
+     6 |      5.500 |     0.030 |              0.6663 us^2
+   Sum |            |     2.260 |              2.6223 us^2
+
+  Excess delay      tau_latest - tau_earliest     = 5.500 us
+  Mean excess delay tau_bar = sum(P tau)/sum(P)    = 787.17 ns
+  Second moment     mean(tau^2)                   = 1.7800 us^2
+  RMS delay spread  sqrt(mean(tau^2) - tau_bar^2) = 1.077 us   (lecture form: 1.077 us)
+  Coherence BW      Bc ~ 1/(5 sigma)  approximate  = 185.67 kHz
+                    Bc ~ 1/(50 sigma) conservative = 18.57 kHz
+
+  Signal: Narrowband carrier, Bs = 200 kHz  ->  Ts ~ 1/Bs = 5.000 us  (Ts / tau_rms = 4.6)
+    Fading : FREQUENCY-SELECTIVE fading (Bs > Bc for both estimates)
+    ISI    : MODERATE ISI (tau_rms is a sizeable fraction of Ts)
+    Guard  : Tg >= 5.500 us  (overhead 52.4 % of each symbol)
+
+  Signal: OFDM subcarrier, Bs = 15 kHz  ->  Ts ~ 1/Bs = 66.667 us  (Ts / tau_rms = 61.9)
+    Fading : FLAT fading (Bs < Bc for both estimates)
+    ISI    : NO significant ISI (tau_rms << Ts)
+    Guard  : Tg >= 5.500 us  (overhead 7.6 % of each symbol)
