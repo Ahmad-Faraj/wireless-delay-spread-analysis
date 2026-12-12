@@ -197,8 +197,8 @@ def footer(c, d):
     c.drawRightString(A4[0] - 1.8 * cm, 0.8 * cm, str(d.page))
 
 
-MEMBERS = ["Ahmed Faraj", "Ahmed Abdallah", "Ahmed Mansour", "Bassem Azzoum",
-           "Khaled Ghoneim", "Omar Gadallah", "Mohamed Haggag", "Mostafa Mohamed"]
+MEMBERS = ["Ahmed Faraj", "Ahmed Abdallah", "Ahmed Essam", "Bassem Essam",
+           "Khaled Ghoneim", "Omar Ali", "Mohamed Haggag", "Mostafa Mohamed"]
 shape = lambda s: get_display(arabic_reshaper.reshape(s))
 PARTS = ["1.1–1.2  Fading and its types", "1.3–1.4  Multipath and the delay terms", "2  Theory: the formulas",
          "3  Q1–Q2: ISI and coherence bandwidth", "3–4  Q3 (flat vs. selective) and the case study",

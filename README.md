@@ -1,7 +1,7 @@
 # Project 3: Wireless Fading & Delay Spread Analysis System
 
 Mobile Communication Systems, Level 4 CS (based on Lecture 6, *Fading in Wireless Channel*)
-Group 11 (team project): Ahmed Faraj, Ahmed Abdallah, Ahmed Mansour, Bassem Azzoum, Khaled Ghoneim, Omar Gadallah, Mohamed Haggag, Mostafa Mohamed
+Group 11 (team project): Ahmed Faraj, Ahmed Abdallah, Ahmed Essam, Bassem Essam, Khaled Ghoneim, Omar Ali, Mohamed Haggag, Mostafa Mohamed
 
 The program reads a multipath power delay profile (the delay τᵢ and power Pᵢ of each path) and computes the
 delay-spread parameters from Lecture 6. For a given signal bandwidth it then decides whether the channel is
