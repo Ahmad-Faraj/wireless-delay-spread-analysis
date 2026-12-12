@@ -110,7 +110,7 @@ def who_tag(i):
 
 def section(num, text, first=None, who=None):
     """Big numbered section heading (accent number + black text, thin rule, presenter on the right)."""
-    t = Table([[P(f"<font color='#2563eb'>{num}</font>&nbsp;&nbsp;{text}", h1), who_tag(who) if who is not None else ""]],
+    t = Table([[P(f"<font color='#2563eb'>{num}</font>&nbsp;&nbsp;{text}" if num else text, h1), who_tag(who) if who is not None else ""]],
               colWidths=[W - 5 * cm, 5 * cm])
     t.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 1.2, INK), ("LEFTPADDING", (0, 0), (-1, -1), 0),
                            ("BOTTOMPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
@@ -200,7 +200,7 @@ def footer(c, d):
 MEMBERS = ["Ahmed Faraj", "Ahmed Abdallah", "Ahmed Essam", "Bassem Essam",
            "Khaled Ghoneim", "Omar Ali", "Mohamed Haggag", "Mostafa Mohamed"]
 shape = lambda s: get_display(arabic_reshaper.reshape(s))
-PARTS = ["1.1–1.2  Fading and its types", "1.3–1.4  Multipath and the delay terms", "2  Theory: the formulas",
+PARTS = ["Objective · 1.1–1.2  Fading and its types", "1.3–1.4  Multipath and the delay terms", "2  Theory: the formulas",
          "3  Q1–Q2: ISI and coherence bandwidth", "3–4  Q3 (flat vs. selective) and the case study",
          "5  The program and live demo", "6.1–6.2  Check vs. lecture and the channel results",
          "6.3–7  Verdict per signal, all cases, conclusion"]
@@ -220,8 +220,21 @@ for r in range(1, 6):
 S = [P("Wireless Fading &amp; Delay Spread Analysis System", title),
      P("Project 3 · Mobile Communication Systems", sub), info]
 
+# ================= Objective =================
+S += [section("", "Objective", who=0, first=
+              P("Build a program that measures how much a wireless channel <b>spreads a signal in time</b>, "
+                "and use it to decide if a signal fades <b>flat</b> or <b>frequency-selective</b>.", body)),
+      clean_table([["", "Goal", "Where"],
+                   ["<font color='#2563eb'><b>1</b></font>", "Explain <b>fading</b> and its types (Lecture 6)", "Section 1"],
+                   ["<font color='#2563eb'><b>2</b></font>", "Compute <b>excess delay</b>, <b>mean excess delay</b>, <b>RMS delay spread</b> from the paths", "Sections 2, 5"],
+                   ["<font color='#2563eb'><b>3</b></font>", "Compute <b>coherence bandwidth</b> B<sub>c</sub> (approximate and conservative)", "Sections 2, 5"],
+                   ["<font color='#2563eb'><b>4</b></font>", "Classify <b>flat vs. frequency-selective</b>, predict <b>ISI</b> and the <b>guard interval</b>", "Sections 3, 6"],
+                   ["<font color='#2563eb'><b>5</b></font>", "<b>Validate</b> on the Lecture 6 examples, then apply it to a real street", "Sections 4, 6"]],
+                  [1 * cm, 13.4 * cm, 3 * cm]),
+      Spacer(1, 4)]
+
 # ================= 1. Introduction =================
-S += [section("1", "Introduction", who=0, first=
+S += [section("1", "Introduction", first=
               in_short("one signal reaches the receiver over several paths, so it arrives as several delayed copies. "
                        "This spreading in time is what the project measures.")),
       sub_("1.1  What is fading?",
@@ -236,10 +249,10 @@ S += [section("1", "Introduction", who=0, first=
                        [2.6 * cm, 7.4 * cm, 7.4 * cm])),
       Spacer(1, 4),
       fig("output/diagram_tree.png", "Figure 1: Fading types (Lecture 6). This project covers the highlighted "
-          "delay-spread branch: flat or frequency-selective?", width=13 * cm),
+          "delay-spread branch: flat or frequency-selective?", width=11.5 * cm),
       sub_("1.3  Why multipath creates time dispersion",
            fig("output/diagram_multipath.png", "Figure 2: Different paths have different lengths, so copies arrive at "
-               "different times. The gap between first and last copy is the delay spread."), who=1),
+               "different times. The gap between first and last copy is the delay spread.", width=14.5 * cm), who=1),
       bullets(["<b>Ideal channel</b>: one line-of-sight path → one impulse in, one impulse out → every frequency treated the same.",
                "<b>Real channel</b>: reflection, diffraction, scattering → <b>several paths</b> of different lengths.",
                "<b>Longer path = later arrival</b>, so each symbol is <b>stretched in time</b> (time dispersion).",
@@ -274,7 +287,7 @@ S += [section("2", "Theory from Lecture 6", who=2, first=
                        "that describe the channel.")),
       KeepTogether([ft2]), Spacer(1, 6),
       fig("output/diagram_tradeoff.png", "Figure 3: Echoes close together → smooth |H(f)| (flat). Echoes spread out → "
-          "|H(f)| changes quickly with frequency (selective). Computed from H(f) = Σ a<sub>i</sub> e<sup>−j2πfτ<sub>i</sub></sup>."),
+          "|H(f)| changes quickly with frequency (selective). Computed from H(f) = Σ a<sub>i</sub> e<sup>−j2πfτ<sub>i</sub></sup>.", width=14 * cm),
       tiles([("delay spread ↑  ⇒  B<sub>c</sub> ↓", "more spread, narrower coherence bandwidth"),
              ("delay spread ↓  ⇒  B<sub>c</sub> ↑", "less spread, wider coherence bandwidth")])]
 
@@ -310,10 +323,11 @@ S += [section("3", "Application Discussion", who=3, first=
 
 # ================= 4. Case study =================
 S += [section("4", "Case Study: Urban Street Canyon", who=4, first=
-              KeepTogether([in_short("a pedestrian's phone in a city street receives 6 copies of the base-station signal, "
-                                     "bounced off the surrounding buildings."),
-                            fig("output/diagram_street.png", "Figure 4: Rooftop base station (Tx), phone at street level (Rx). "
-                                "Each extra 1 µs of delay = 300 m of extra path.", width=15.5 * cm)])),
+              Table([[[in_short("a pedestrian's phone in a city street receives 6 copies of the base-station signal, "
+                                "bounced off the surrounding buildings."),
+                       fig("output/diagram_street.png", "Figure 4: Rooftop base station (Tx), phone at street level (Rx). "
+                           "Each extra 1 µs of delay = 300 m of extra path.", width=14 * cm)]]],
+                    colWidths=[W], style=[("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0)])),
       bullets(["<b>6 paths</b>: each bounce = <b>longer</b> path (later) and <b>weaker</b> power.",
                "<b>Our own illustrative values</b>, typical of an urban macro-cell (µs-level spread, like the lecture's urban examples).",
                "<b>Two test signals</b>: a <b>200 kHz</b> single carrier (T<sub>s</sub> ≈ 5 µs) and a <b>15 kHz</b> "
@@ -322,7 +336,7 @@ S += [section("4", "Case Study: Urban Street Canyon", who=4, first=
 # ================= 5. Program =================
 S += [section("5", "The Program (delay_spread.py)", who=5, first=
               in_short("type the paths in, get every Lecture 6 number, a verdict, and three plots.")),
-      fig("output/diagram_flow.png", "Figure 5: What the program does, step by step.", width=14 * cm),
+      fig("output/diagram_flow.png", "Figure 5: What the program does, step by step.", width=13 * cm),
       KeepTogether(clean_table([["Required by the project", "Done in the program"],
                    ["<b>Input</b>: number of paths, delay τ<sub>i</sub>, power P<sub>i</sub>", "✓  typed in, or a built-in case (+ signal bandwidth B<sub>s</sub>)"],
                    ["<b>Compute</b>: excess delay, mean excess delay, RMS delay spread", "✓  all three (RMS by both formulas as a self-check)"],
@@ -340,7 +354,7 @@ S += [section("5", "The Program (delay_spread.py)", who=5, first=
                    ("TOPPADDING", (0, 0), (-1, -1), 7), ("BOTTOMPADDING", (0, 0), (-1, -1), 7)]),
       Spacer(1, 6),
       fig("output/terminal_lecture2.png", "Figure 6: Program screenshot: Lecture 6 Application 2 data gives the same "
-          "table and values as the lecture slide.", width=15.5 * cm)]
+          "table and values as the lecture slide.", width=14.5 * cm)]
 
 # ================= 6. Results & interpretation =================
 ok = "✓"
@@ -363,8 +377,8 @@ S += [section("6", "Results and Interpretation", who=6, first=
           "Signal above B<sub>c</sub> → selective; below → flat.", width=13 * cm),
       sub_("6.3  Case study: what happens to each signal",
            fig("output/urban_dispersion.png", "Figure 9: One symbol and its 6 echoes. Blue = inside the symbol, "
-               "red = spill into the next symbol (ISI)."), who=7),
-      clean_table([["", "200 kHz single carrier", "15 kHz OFDM subcarrier"],
+               "red = spill into the next symbol (ISI).", width=14.5 * cm), who=7),
+      KeepTogether(clean_table([["", "200 kHz single carrier", "15 kHz OFDM subcarrier"],
                    ["B<sub>s</sub> vs. B<sub>c</sub>", "200 kHz &gt; both B<sub>c</sub>  →  <b>frequency-selective</b>",
                     "15 kHz &lt; both B<sub>c</sub>  →  <b>flat</b>"],
                    ["ISI?", f"T<sub>s</sub> = {c200['ratio']:.1f} σ<sub>τ</sub> (&lt; 10)  →  <b>yes</b>",
@@ -372,7 +386,7 @@ S += [section("6", "Results and Interpretation", who=6, first=
                    [f"Guard ≥ {us(u['excess'])}", f"longer than the symbol  →  <b>{100 * c200['overhead']:.0f}% wasted</b>",
                     f"short vs. the symbol  →  <b>{100 * c15['overhead']:.1f}% overhead</b>"]],
                   [3.4 * cm, 7 * cm, 7 * cm],
-                  [("BACKGROUND", (1, 1), (1, -1), RED_BG), ("BACKGROUND", (2, 1), (2, -1), GREEN_BG)]),
+                  [("BACKGROUND", (1, 1), (1, -1), RED_BG), ("BACKGROUND", (2, 1), (2, -1), GREEN_BG)])),
       Spacer(1, 4),
       bullets(["<b>Same channel, different verdict</b>: flat vs. selective depends on the <b>signal vs. the channel</b>.",
                "<b>Wide single carrier</b>: echoes corrupt the next symbol; a guard interval would waste half the airtime.",
@@ -411,11 +425,7 @@ S += [section("7", "Conclusion", who=7, first=
       bullets(["Prof. Dr. Hassan Al-Mahdi, <i>Mobile Communication System</i>, <b>Lecture 6: Fading in Wireless Channel</b>, "
                "Suez Canal University.",
                "<i>Projects.pdf</i>: Project 3 specification, Mobile Communication Systems.",
-               "NumPy and Matplotlib documentation: numpy.org · matplotlib.org."]),
-      Spacer(1, 8),
-      Table([[[P("Appendix: program screenshot, case study run", h2), img("output/terminal_urban.png", 12.5 * cm),
-               P("Figure 10: python delay_spread.py --case urban: the numbers behind Figures 7–9 and the verdict "
-                 "table in 6.3.", cap)]]], colWidths=[W], style=[("LEFTPADDING", (0, 0), (-1, -1), 0)])]
+               "NumPy and Matplotlib documentation: numpy.org · matplotlib.org."])]
 
 doc.build(S, onFirstPage=footer, onLaterPages=footer)
 print("built Project3_Group11_Report.pdf")
