@@ -87,7 +87,7 @@ eqst = ParagraphStyle("eq", fontName="Sans", fontSize=12.5, leading=20, textColo
 eqname = ParagraphStyle("eqn", fontName="Sans-Bold", fontSize=10, leading=13, textColor=ACCENT)
 eqmean = ParagraphStyle("eqm", fontName="Sans", fontSize=9.4, leading=12.5, textColor=GREY)
 qst = ParagraphStyle("q", fontName="Sans-Bold", fontSize=10.5, leading=14, textColor=INK, spaceBefore=6, spaceAfter=2)
-whost = ParagraphStyle("whost", fontName="Arabic", fontSize=9, leading=12, alignment=2, textColor=INK)
+whost = ParagraphStyle("whost", fontName="Sans", fontSize=8.5, leading=11, alignment=2, textColor=GREY)
 ar = ParagraphStyle("ar", fontName="Arabic", fontSize=9.8, leading=13.5, alignment=2)
 big = ParagraphStyle("big", fontName="Sans-Bold", fontSize=15, leading=18, alignment=1, textColor=ACCENT)
 small = ParagraphStyle("small", fontName="Sans", fontSize=8.6, leading=11, alignment=1, textColor=GREY)
@@ -105,13 +105,13 @@ def bullets(items):
 
 def who_tag(i):
     """Presenter tag shown at the right of a heading: 'presented by' + the member's Arabic name."""
-    return P(f"<font name='Sans' size='7.5' color='#6b7280'>presented by</font>  {shape(MEMBERS[i])}", whost)
+    return P(MEMBERS[i], whost)
 
 
 def section(num, text, first=None, who=None):
     """Big numbered section heading (accent number + black text, thin rule, presenter on the right)."""
     t = Table([[P(f"<font color='#2563eb'>{num}</font>&nbsp;&nbsp;{text}", h1), who_tag(who) if who is not None else ""]],
-              colWidths=[W - 7.6 * cm, 7.6 * cm])
+              colWidths=[W - 5 * cm, 5 * cm])
     t.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 1.2, INK), ("LEFTPADDING", (0, 0), (-1, -1), 0),
                            ("BOTTOMPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
                            ("VALIGN", (0, 0), (-1, -1), "BOTTOM")]))
@@ -121,7 +121,7 @@ def section(num, text, first=None, who=None):
 def sub_(text, *after, who=None):
     if who is None:
         return KeepTogether([P(text, h2)] + list(after))
-    t = Table([[P(text, h2), who_tag(who)]], colWidths=[W - 7.6 * cm, 7.6 * cm],
+    t = Table([[P(text, h2), who_tag(who)]], colWidths=[W - 5 * cm, 5 * cm],
               style=[("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
                      ("VALIGN", (0, 0), (-1, -1), "BOTTOM"), ("LINEBELOW", (0, 0), (-1, -1), 0.4, LINE)])
     return KeepTogether([t] + list(after))
@@ -197,17 +197,16 @@ def footer(c, d):
     c.drawRightString(A4[0] - 1.8 * cm, 0.8 * cm, str(d.page))
 
 
-MEMBERS = ["أحمد السيد عبده علي فرج", "أحمد عبدالله السيد عبدالله", "أحمد عصام شحاتة منصور",
-           "باسم عصام عمر جمال عزوم", "خالد محمد احمد حسن غنيم", "عمر علي عبدالراضي جادالله",
-           "محمد عادل عبده حجاج", "مصطفى محمد البشير مصطفى احمد"]
+MEMBERS = ["Ahmed ElSayed", "Ahmed Abdallah", "Ahmed Essam", "Bassem Essam",
+           "Khaled Mohamed", "Omar Ali", "Mohamed Adel", "Mostafa Mohamed"]
 shape = lambda s: get_display(arabic_reshaper.reshape(s))
 PARTS = ["1.1–1.2  Fading", "1.3–1.4  Multipath &amp; delay terms", "2  Theory (formulas)", "3  Application discussion",
          "4  Case study", "5  The program + live demo", "6.1–6.3  Results", "6.4 + 7  All cases &amp; conclusion"]
-members = Table([[P(f"<font color='#2563eb'><b>{PARTS[i]}</b></font>", cell), P(shape(MEMBERS[i]), ar)] for i in range(8)],
-                colWidths=[6.4 * cm, 7.8 * cm])
+members = Table([[P(MEMBERS[i], cell), P(f"<font color='#6b7280'>{PARTS[i]}</font>", cell)] for i in range(8)],
+                colWidths=[4 * cm, 10.2 * cm])
 members.setStyle(TableStyle([("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
                              ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 4)]))
-info = clean_table([["", ""], ["Group", "Group 11"], ["Members<br/>&amp; parts", members],
+info = clean_table([["", ""], ["Group", "Group 11"], ["Members", members],
                     ["Course", "Mobile Communication Systems · Level 4 CS"],
                     ["Based on", "Lecture 6: Fading in Wireless Channel (Prof. Dr. Hassan Al-Mahdi)"],
                     ["Tools", "Python 3 · NumPy · Matplotlib"]], [3 * cm, 14.4 * cm],
